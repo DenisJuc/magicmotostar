@@ -16,7 +16,7 @@ In Vercel → Project → Settings → Environment Variables, set:
 - `TOMBOLA_PUBLIC=true`
 - `NEXT_PUBLIC_TOMBOLA_PUBLIC=true`
 
-Redeploy. Banner + page become public. Entries auto-close after **14 January 2026** (Romania time).
+Redeploy. Banner + page become public. Entries auto-close after **14 January 2027** (Romania time).
 
 ## Google Sheet (entries + codes)
 
