@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server"
 import {
+  SHEET_BIKE_LABELS,
+  SHEET_INTENT_LABELS,
+  SHEET_SOURCE_LABELS,
+  formatSheetDateTime,
   generateEntryCode,
   isTombolaPublic,
   isWithinTombolaDates,
@@ -143,7 +147,7 @@ export async function POST(request: Request) {
 
   const { entry } = validated
   const code = generateEntryCode()
-  const submittedAt = new Date().toISOString()
+  const submittedAt = formatSheetDateTime()
 
   const sheetResult = await appendToGoogleSheet({
     submittedAt,
@@ -153,9 +157,9 @@ export async function POST(request: Request) {
     locality: entry.locality,
     phone: entry.phone,
     email: entry.email,
-    source: entry.source,
-    bikeInterest: entry.bikeInterest,
-    purchaseIntent: entry.purchaseIntent,
+    source: SHEET_SOURCE_LABELS[entry.source],
+    bikeInterest: SHEET_BIKE_LABELS[entry.bikeInterest],
+    purchaseIntent: SHEET_INTENT_LABELS[entry.purchaseIntent],
   })
 
   if (!sheetResult.ok) {

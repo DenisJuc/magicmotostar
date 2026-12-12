@@ -95,6 +95,45 @@ export function generateEntryCode() {
   return code
 }
 
+/** Human-readable Romania local time for the Google Sheet, e.g. "12.12.2026 16:47". */
+export function formatSheetDateTime(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("ro-RO", {
+    timeZone: "Europe/Bucharest",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(date)
+
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? ""
+
+  return `${get("day")}.${get("month")}.${get("year")} ${get("hour")}:${get("minute")}`
+}
+
+export const SHEET_SOURCE_LABELS: Record<SourceOption, string> = {
+  facebook: "Facebook",
+  tiktok: "TikTok",
+  olx: "OLX",
+  website: "magicmoto.ca",
+}
+
+export const SHEET_BIKE_LABELS: Record<BikeInterestOption, string> = {
+  cruiser: "Cruiser / Chopper",
+  naked: "Naked",
+  touring: "Touring",
+  giveaway_only: "Doar tombola",
+}
+
+export const SHEET_INTENT_LABELS: Record<PurchaseIntentOption, string> = {
+  next_months: "În următoarele luni",
+  next_year: "În următorul an",
+  researching: "Doar se informează",
+  not_intending: "Nu intenționează să cumpere",
+}
+
 export function validateTombolaEntry(body: unknown): { ok: true; entry: TombolaEntry } | { ok: false; error: string } {
   if (!body || typeof body !== "object") {
     return { ok: false, error: "invalid_body" }
