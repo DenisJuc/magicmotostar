@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { Suspense, useState, useEffect } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { useTranslations } from "next-intl"
 import { useLocale } from "next-intl"
 import { Link, usePathname } from "@/i18n/navigation"
+import { TombolaBanner, useTombolaBannerVisible } from "@/components/tombola-banner"
 
 const LOCALE_STORAGE_KEY = "locale"
 
@@ -16,6 +17,7 @@ const navLinks = [
   { href: "/motorcycles" as const, key: "motorcycles" as const },
   { href: "/about" as const, key: "about" as const },
   { href: "/contact" as const, key: "contact" as const },
+  { href: "/tombola" as const, key: "tombola" as const },
 ] as const
 
 const languages = [
@@ -31,12 +33,17 @@ function persistLocale(locale: string) {
   } catch {}
 }
 
-export function Navbar() {
+function NavbarInner() {
   const t = useTranslations("nav")
   const locale = useLocale()
   const pathname = usePathname()
+  const bannerVisible = useTombolaBannerVisible()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const links = bannerVisible
+    ? navLinks
+    : navLinks.filter((l) => l.key !== "tombola")
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
@@ -46,15 +53,17 @@ export function Navbar() {
 
   return (
     <>
+      <TombolaBanner />
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-background/95 backdrop-blur-md border-b border-border"
             : "bg-transparent"
         }`}
+        style={{ top: bannerVisible ? "2.75rem" : 0 }}
       >
         <nav className="container mx-auto px-4 lg:px-8">
           <div className="flex items-center justify-between h-20">
@@ -79,7 +88,7 @@ export function Navbar() {
             </Link>
 
             <div className="hidden md:flex items-center gap-6">
-              {navLinks.map((link) => (
+              {links.map((link) => (
                 <Link key={link.key} href={link.href} className="relative group">
                   <span
                     className={`text-sm font-medium tracking-wide uppercase transition-colors ${
@@ -99,7 +108,6 @@ export function Navbar() {
                 </Link>
               ))}
 
-              {/* Language toggle */}
               <div className="flex items-center gap-1 ml-2 border-l border-border pl-4">
                 {languages.map((lang) => (
                   <Link
@@ -167,10 +175,11 @@ export function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 bg-background/98 backdrop-blur-lg pt-24 md:hidden"
+            style={{ paddingTop: bannerVisible ? "8.5rem" : undefined }}
           >
             <nav className="container mx-auto px-4">
               <div className="flex flex-col gap-6">
-                {navLinks.map((link, index) => (
+                {links.map((link, index) => (
                   <motion.div
                     key={link.key}
                     initial={{ opacity: 0, x: -20 }}
@@ -210,5 +219,13 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </>
+  )
+}
+
+export function Navbar() {
+  return (
+    <Suspense fallback={null}>
+      <NavbarInner />
+    </Suspense>
   )
 }
