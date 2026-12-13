@@ -1,7 +1,7 @@
 /** Super Tombola Magic Moto — config, dates, visibility, entry codes */
 
 export const TOMBOLA_START = new Date("2026-12-14T00:00:00+02:00")
-export const TOMBOLA_END = new Date("2027-01-14T23:59:59+02:00")
+export const TOMBOLA_END = new Date("2027-01-10T23:59:59+02:00")
 
 export const TOMBOLA_PREVIEW_COOKIE = "tombola_preview"
 

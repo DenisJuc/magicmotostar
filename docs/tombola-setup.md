@@ -16,7 +16,7 @@ In Vercel → Project → Settings → Environment Variables, set:
 - `TOMBOLA_PUBLIC=true`
 - `NEXT_PUBLIC_TOMBOLA_PUBLIC=true`
 
-Redeploy. Banner + page become public. Entries auto-close after **14 January 2027** (Romania time).
+Redeploy. Banner + page become public. Entries auto-close after **10 January 2027** (Romania time).
 
 ## Google Sheet (entries + codes)
 
@@ -50,7 +50,7 @@ function doPost(e) {
 3. Deploy → New deployment → Type: **Web app** → Execute as: **Me** → Who has access: **Anyone** → Deploy.
 4. Copy the web app URL into Vercel as `GOOGLE_SHEETS_WEBHOOK_URL`.
 
-On 14 January: open the Sheet and Ctrl+F the winning code.
+On 10 January: open the Sheet and Ctrl+F the winning code.
 
 ## Resend (confirmation emails)
 

@@ -70,7 +70,7 @@ async function sendConfirmationEmail(opts: {
     <div style="font-family:Arial,sans-serif;line-height:1.5;color:#111">
       <h1 style="font-size:20px">Super Tombola Magic Moto</h1>
       <p>Bună, ${escapeHtml(opts.firstName)}!</p>
-      <p>Înscrierea ta a fost înregistrată. Păstrează acest cod — pe 14 ianuarie identificăm câștigătorii cu ajutorul lui:</p>
+      <p>Înscrierea ta a fost înregistrată. Păstrează acest cod — pe 10 ianuarie identificăm câștigătorii cu ajutorul lui:</p>
       <p style="font-size:28px;font-weight:700;letter-spacing:2px;color:#ca8a04">${escapeHtml(opts.code)}</p>
       <p>Mulțumim că ești alături de Magic Moto.<br/>Echipa Magic Moto</p>
     </div>

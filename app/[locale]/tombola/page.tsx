@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: Props) {
     fr: "Super Tombola Magic Moto",
   }
   const descriptions: Record<string, string> = {
-    ro: "Participă la Super Tombola Magic Moto între 14 decembrie și 14 ianuarie. Completează formularul și primești un cod unic.",
-    en: "Enter Super Tombola Magic Moto from December 14 to January 14. Fill in the form and get a unique code.",
-    fr: "Participez à la Super Tombola Magic Moto du 14 décembre au 14 janvier. Remplissez le formulaire et recevez un code unique.",
+    ro: "Participă la Super Tombola Magic Moto între 14 decembrie și 10 ianuarie. Completează formularul și primești un cod unic.",
+    en: "Enter Super Tombola Magic Moto from December 14 to January 10. Fill in the form and get a unique code.",
+    fr: "Participez à la Super Tombola Magic Moto du 14 décembre au 10 janvier. Remplissez le formulaire et recevez un code unique.",
   }
   return {
     title: `${titles[locale] ?? titles.en} | Magic Moto`,
